@@ -24,6 +24,7 @@
 #define DISCIMAGE_H_
 
 #include <fstream>
+#include <string>
 
 
 class DiscImage
@@ -34,6 +35,7 @@ public:
 	~DiscImage();
 
 	void AddFile( const char* pName, const unsigned char* pAddr, int load, int exec, int len );
+	void SetTitle( const std::string& title );
 
 
 private:

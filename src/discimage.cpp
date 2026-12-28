@@ -20,9 +20,11 @@
 */
 /*************************************************************************************************/
 
+#include <algorithm>
 #include <cstdlib>
 #include <cstring>
 #include <sstream>
+#include <string>
 #include "discimage.h"
 #include "asmexception.h"
 #include "globaldata.h"
@@ -194,12 +196,7 @@ DiscImage::DiscImage( const char* pOutput, const char* pInput )
 		m_aCatalog[ 0x106 ] = 0x03 | ( ( GlobalData::Instance().GetDiscOption() & 3 ) << 4);
 		m_aCatalog[ 0x107 ] = 0x20;
 
-		const std::string& title = GlobalData::Instance().GetDiscTitle();
-		strncpy( reinterpret_cast< char* >( m_aCatalog ), title.substr(0, 8).c_str(), 8);
-		if ( title.length() > 8 )
-		{
-			strncpy( reinterpret_cast< char* >( m_aCatalog + 0x100 ), title.substr(8, 4).c_str(), 4);
-		}
+		SetTitle( GlobalData::Instance().GetDiscTitle() );
 
 		if ( !m_outputFile.write( reinterpret_cast< char* >( m_aCatalog ), 0x200 ) )
 		{
@@ -220,6 +217,25 @@ DiscImage::DiscImage( const char* pOutput, const char* pInput )
 		}
 	}
 
+}
+
+
+
+/*************************************************************************************************/
+/**
+	DiscImage::SetTitle()
+*/
+/*************************************************************************************************/
+void DiscImage::SetTitle( const std::string& title )
+{
+	memset( m_aCatalog, 0, 8 );
+	memset( m_aCatalog + 0x100, 0, 4 );
+	memcpy( m_aCatalog, title.data(), std::min( title.length(), static_cast<size_t>(8) ) );
+	if ( title.length() > 8 )
+	{
+		memcpy( m_aCatalog + 0x100, title.data() + 8,
+				std::min( title.length() - 8, static_cast<size_t>(4) ) );
+	}
 }
 
 

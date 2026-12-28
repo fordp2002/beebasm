@@ -134,6 +134,7 @@ If specified, this sets the disc option of the generated disc image (i.e. the `*
 `-title <title>`
 
 If specified, this sets the disc title of the generated disc image (i.e. the string set by `*TITLE`) to the value specified.
+This is overridden by a `TITLE` directive in the source file.
 
 `-cycle <n>`
 
@@ -424,6 +425,11 @@ Puts a 'guard' on the specified address which will cause an error if you attempt
 `CLEAR <start>, <end>`
 
 Clears all guards between the `<start>` and `<end`> addresses specified.  This can also be used to reset a section of memory which has had code assembled in it previously.  BeebAsm will complain if you attempt to assemble code over previously assembled code at the same address without having `CLEAR`ed it first.
+
+
+`TITLE <string>`
+
+Sets the title of the generated DFS disc image. The string can be up to 12 characters long and overrides a title specified with `-title`.
 
 
 `SAVE ["filename",] start, end [, exec [, reload] ]`

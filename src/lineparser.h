@@ -162,6 +162,7 @@ private:
 	void			HandlePutFile();
 	void			HandlePutFileCommon( bool bText );
 	void			HandlePutBasic();
+	void			HandleTitle();
 	void			HandleMacro();
 	void			HandleEndMacro();
 	void			HandleError();

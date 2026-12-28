@@ -83,6 +83,7 @@ const LineParser::Token	LineParser::m_gaTokenTable[] =
 	{ N("PUTFILE"),		&LineParser::HandlePutFile,				0 },
 	{ N("PUTTEXT"),		&LineParser::HandlePutText,				0 },
 	{ N("PUTBASIC"),	&LineParser::HandlePutBasic,			0 },
+	{ N("TITLE"),		&LineParser::HandleTitle,				0 },
 	{ N("MACRO"),		&LineParser::HandleMacro,				&SourceFile::StartMacro },
 	{ N("ENDMACRO"),	&LineParser::HandleEndMacro,			&SourceFile::EndMacro },
 	{ N("ERROR"),		&LineParser::HandleError,				0 },
@@ -1533,6 +1534,33 @@ void LineParser::HandlePrint()
 void LineParser::HandlePutText()
 {
 	HandlePutFileCommon(true);
+}
+
+
+
+/*************************************************************************************************/
+/**
+	LineParser::HandleTitle()
+*/
+/*************************************************************************************************/
+void LineParser::HandleTitle()
+{
+	string title = EvaluateExpressionAsString();
+	if ( title.length() > 12 )
+	{
+		throw AsmException_SyntaxError_DiscTitleTooLong( m_line, m_column );
+	}
+
+	if ( AdvanceAndCheckEndOfStatement() )
+	{
+		throw AsmException_SyntaxError_InvalidCharacter( m_line, m_column );
+	}
+
+	GlobalData::Instance().SetDiscTitle( title );
+	if ( GlobalData::Instance().GetDiscImage() != NULL )
+	{
+		GlobalData::Instance().GetDiscImage()->SetTitle( title );
+	}
 }
 
 

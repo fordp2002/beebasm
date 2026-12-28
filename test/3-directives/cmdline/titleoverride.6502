@@ -1,0 +1,7 @@
+\ beebasm -title "COMMAND LINE"
+
+TITLE "MIDI FILES"
+
+ORG &2000
+EQUB &EA
+SAVE "code", &2000, &2001
