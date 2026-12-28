@@ -49,6 +49,7 @@ public:
 	inline void ResetForId()					{ m_forId = 0; }
 	inline void SetSaved()						{ m_bSaved = true; }
 	inline void SetOutputFile( const char* p )	{ m_pOutputFile = p; }
+	inline void SetWriteInfFiles( bool b )		{ m_bWriteInfFiles = b; }
 	inline void IncNumAnonSaves()				{ m_numAnonSaves++; }
 	inline void SetDiscOption( int opt )		{ m_discOption = opt; }
 	inline void SetDiscCycle( int num )		    { m_discCycle = num; }
@@ -72,6 +73,7 @@ public:
 	inline int GetNextForId()					{ return m_forId++; }
 	inline bool IsSaved() const					{ return m_bSaved; }
 	inline const char* GetOutputFile() const	{ return m_pOutputFile; }
+	inline bool WriteInfFiles() const			{ return m_bWriteInfFiles; }
 	inline int GetNumAnonSaves() const			{ return m_numAnonSaves; }
 	inline int GetDiscOption() const			{ return m_discOption; }
 	inline int GetDiscCycle() const			    { return m_discCycle; }
@@ -98,6 +100,7 @@ private:
 	int							m_forId;
 	bool						m_bSaved;
 	const char*					m_pOutputFile;
+	bool						m_bWriteInfFiles;
 	int							m_numAnonSaves;
 	int							m_discOption;			// -1 if not specified
 	int							m_discCycle;

@@ -1,0 +1,9 @@
+\ beebasm -inf
+
+ORG &2000
+.start
+EQUS "Hello"
+.entry
+RTS
+.end
+SAVE "./test", start, end, entry, &FF1900

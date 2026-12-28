@@ -1,0 +1,7 @@
+\ INF applies to every SAVE, even those before it
+
+ORG &2000
+EQUB 1, 2, 3, 4
+SAVE "test", &2000, P%, &2002
+
+INF

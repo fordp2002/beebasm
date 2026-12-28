@@ -166,6 +166,7 @@ private:
 	void			HandleBoot();
 	void			HandleOpt();
 	void			HandleCycle();
+	void			HandleInf();
 	void			HandleMacro();
 	void			HandleEndMacro();
 	void			HandleError();

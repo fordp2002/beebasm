@@ -87,6 +87,7 @@ const LineParser::Token	LineParser::m_gaTokenTable[] =
 	{ N("BOOT"),		&LineParser::HandleBoot,				0 },
 	{ N("OPT"),			&LineParser::HandleOpt,					0 },
 	{ N("CYCLE"),		&LineParser::HandleCycle,				0 },
+	{ N("INF"),			&LineParser::HandleInf,					0 },
 	{ N("MACRO"),		&LineParser::HandleMacro,				&SourceFile::StartMacro },
 	{ N("ENDMACRO"),	&LineParser::HandleEndMacro,			&SourceFile::EndMacro },
 	{ N("ERROR"),		&LineParser::HandleError,				0 },
@@ -1187,6 +1188,67 @@ void LineParser::HandleAssert()
 
 /*************************************************************************************************/
 /**
+	WriteInfFile()
+
+	Write a .inf file alongside a file saved to the host, to record its Beeb filename, load and
+	execution addresses and length
+
+	@param		saveFile		The host filename of the saved file
+	@param		load			Load address
+	@param		exec			Execution address
+	@param		length			File length in bytes
+*/
+/*************************************************************************************************/
+static void WriteInfFile( const string& saveFile, int load, int exec, int length )
+{
+	// Make the Beeb filename from the host filename: remove the path and extension, and add
+	// the $ directory if there isn't one already
+
+	string beebName = saveFile.substr( saveFile.find_last_of( "/\\" ) + 1 );
+	string directory = "$.";
+
+	if ( beebName.length() > 2 && beebName[ 1 ] == '.' )
+	{
+		directory = beebName.substr( 0, 2 );
+		beebName = beebName.substr( 2 );
+	}
+
+	size_t extension = beebName.find_last_of( '.' );
+
+	if ( extension != string::npos && extension > 0 )
+	{
+		beebName = beebName.substr( 0, extension );
+	}
+
+	// Spaces separate the fields so they can't appear in the name
+
+	replace( beebName.begin(), beebName.end(), ' ', '_' );
+
+	ostringstream info;
+	info << directory << beebName << uppercase << hex << setfill( '0' );
+	info << " " << setw(6) << load << " " << setw(6) << exec << " " << setw(6) << length << "\n";
+
+	string infFilename = saveFile + ".inf";
+	ofstream infFile( infFilename.c_str(), ios_base::out | ios_base::binary | ios_base::trunc );
+
+	if ( !infFile )
+	{
+		throw AsmException_FileError_OpenObj( infFilename );
+	}
+
+	infFile << info.str();
+	infFile.close();
+
+	if ( !infFile )
+	{
+		throw AsmException_FileError_WriteObj( infFilename );
+	}
+}
+
+
+
+/*************************************************************************************************/
+/**
 	LineParser::HandleSave()
 */
 /*************************************************************************************************/
@@ -1267,6 +1329,11 @@ void LineParser::HandleSave()
 			}
 
 			objFile.close();
+
+			if ( GlobalData::Instance().WriteInfFiles() )
+			{
+				WriteInfFile( saveFile, reload, exec, end - start );
+			}
 		}
 
 		GlobalData::Instance().SetSaved();
@@ -1626,6 +1693,22 @@ void LineParser::HandleCycle()
 	{
 		GlobalData::Instance().GetDiscImage()->SetCycle( value );
 	}
+}
+
+
+
+/*************************************************************************************************/
+/**
+	LineParser::HandleInf()
+*/
+/*************************************************************************************************/
+void LineParser::HandleInf()
+{
+	ArgListParser args(*this);
+	args.CheckComplete();
+
+	// Files are saved on the second pass, so this applies to every SAVE, even those before it
+	GlobalData::Instance().SetWriteInfFiles( true );
 }
 
 

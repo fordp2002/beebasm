@@ -75,6 +75,7 @@ GlobalData::GlobalData()
 		m_pDiscImage( NULL ),
 		m_bSaved( false ),
 		m_pOutputFile( NULL ),
+		m_bWriteInfFiles( false ),
 		m_numAnonSaves( 0 ),
 		m_discOption( -1 ),
 		m_discCycle( 0 ),

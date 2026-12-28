@@ -119,6 +119,16 @@ This specifies the name of the source file for BeebAsm to process.  In the absen
 
 If this is specified, then the SAVE command can be used without supplying a filename, and this one will be used instead.  This allows BeebAsm to be used like a conventional assembler, specifying both input and output filenames from the command line.
 
+`-inf`
+
+When `SAVE` writes a file to the current directory rather than to a disc image, also write a `.inf` file beside it, so that other tools know the file's Beeb filename and addresses.  Its name is the saved file's name with `.inf` added: `SAVE "code.bin", &1900, &1A00, &1903` writes `code.bin` and `code.bin.inf`, which contains:
+
+```
+$.code 001900 001903 000100
+```
+
+The fields are the Beeb filename, load address, execution address and length, with the numbers in hex.  The load address is the `SAVE` command's reload address, if it has one.  The Beeb filename is the saved filename without its path or extension, in directory `$` unless the name gives another one (e.g. `"A.code"`).  It is not checked or shortened to fit the 7 character DFS limit.  This option has no effect with `-do`, because the disc catalogue already holds these details.  The `INF` directive does the same from the source file.
+
 `-do <filename>`
 
 This specifies the name of a new disc image to be created.  All object code files will be saved to within this disc image.
@@ -447,6 +457,11 @@ Sets the disc option of the generated DFS disc image (i.e. the `*OPT 4,n` value)
 Sets the cycle of the generated DFS disc image (i.e. the number shown next to the title in the disc catalogue), from 0 to 255.  DFS shows this number in hex, so use `CYCLE &17` to show 17.  This overrides `-cycle`.
 
 `TITLE`, `BOOT`, `OPT` and `CYCLE` have no effect if no disc image is being generated.  They cannot refer to symbols defined later in the source file.
+
+
+`INF`
+
+Writes a `.inf` file beside each file saved to the current directory, exactly as the `-inf` command line option does.  It takes no parameters, and applies to every `SAVE` in the program wherever it appears.  It has no effect if a disc image is being generated.
 
 
 `SAVE ["filename",] start, end [, exec [, reload] ]`
@@ -796,7 +811,8 @@ There is also a demo called `"relocdemo.asm"`, which shows how the 'reload addre
 ```
 (unreleased)      Added -list option to write a source listing (code beside source) for debuggers.
                   Added TITLE, BOOT, OPT and CYCLE directives to set disc image options from the source file.
-                  (Potentially breaking) Macro names may not begin with TITLE, BOOT, OPT or CYCLE.
+                  Added -inf option and INF directive to write a .inf file beside each file saved to the current directory.
+                  (Potentially breaking) Macro names may not begin with TITLE, BOOT, OPT, CYCLE or INF.
                   Fixed -opt being ignored when used with -boot.
 24/12/2025  1.11  (Potentially breaking) When using the -w option mnemonics must be followed by a space or colon (thanks Homo-carbonis).
                   (Potentially breaking) When not using the -w option macro names may not begin with an assembler mnemonic.

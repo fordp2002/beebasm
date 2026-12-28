@@ -136,6 +136,10 @@ int main( int argc, char* argv[] )
 				{
 					state = WAITING_FOR_DISC_CYCLE;
 				}
+				else if ( strcmp( argv[i], "-inf" ) == 0 )
+				{
+					GlobalData::Instance().SetWriteInfFiles( true );
+				}
 				else if ( strcmp( argv[i], "-w" ) == 0 )
 				{
 					GlobalData::Instance().SetRequireDistinctOpcodes( true );
@@ -176,6 +180,7 @@ int main( int argc, char* argv[] )
 					cout << "Possible options:" << endl;
 					cout << " -i <file>      Specify source filename" << endl;
 					cout << " -o <file>      Specify output filename (when not specified by SAVE command)" << endl;
+					cout << " -inf           Write a .inf file beside each file saved to the current directory" << endl;
 					cout << " -di <file>     Specify a disc image file to be added to" << endl;
 					cout << " -do <file>     Specify a disc image file to output" << endl;
 					cout << " -boot <file>   Specify a filename to be run by !BOOT on a new disc image" << endl;

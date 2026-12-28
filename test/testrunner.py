@@ -110,6 +110,7 @@ def run_test(beebasm, path, file_names, file_name):
     gold_ssd = replace_extension(file_name, '.gold.ssd')
     gold_txt = replace_extension(file_name, '.gold.txt')
     gold_lst = replace_extension(file_name, '.gold.lst')
+    gold_inf = replace_extension(file_name, '.gold.inf')
     ssd_name = None
     lst_name = None
     gold_capture = None
@@ -119,6 +120,11 @@ def run_test(beebasm, path, file_names, file_name):
         lst_name = 'test.lst'
     if gold_txt in file_names:
         gold_capture = 'testgold.txt'
+
+    # A test with a gold inf must save a file called 'test' using -inf.
+    check_inf = gold_inf in file_names
+    if check_inf and os.path.exists('test.inf'):
+        os.remove('test.inf')
 
     result = execute_test(beebasm_args(beebasm, file_name, ssd_name, lst_name), gold_capture)
 
@@ -157,6 +163,14 @@ def run_test(beebasm, path, file_names, file_name):
         else:
             print(' failed')
             raise TestFailure('listing does not match gold listing: ' + gold_lst)
+
+    if not failure_test and check_inf:
+        print('Comparing inf to', gold_inf, end = '')
+        if os.path.exists('test.inf') and compare_files(gold_inf, 'test.inf'):
+            print(' succeeded')
+        else:
+            print(' failed')
+            raise TestFailure('inf does not match gold inf: ' + gold_inf)
 
 def scan_directory(beebasm):
     for (path, directory_names, file_names) in os.walk('.', topdown = True):
