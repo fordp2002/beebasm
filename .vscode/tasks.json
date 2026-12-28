@@ -63,19 +63,45 @@
       "problemMatcher": []
     },
     {
+      "label": "Configure BeebAsm (Release)",
+      "type": "process",
+      "command": "cmake",
+      "args": [
+        "-S",
+        "${workspaceFolder}",
+        "-B",
+        "${workspaceFolder}/build/release",
+        "-DCMAKE_BUILD_TYPE=Release"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Build BeebAsm (Release)",
+      "type": "process",
+      "command": "cmake",
+      "args": [
+        "--build",
+        "${workspaceFolder}/build/release",
+        "--config",
+        "Release"
+      ],
+      "dependsOn": "Configure BeebAsm (Release)",
+      "problemMatcher": "$gcc"
+    },
+    {
       "label": "Install BeebASM (User)",
       "type": "shell",
-      "command": "mkdir -p ~/.local/bin && cp ${workspaceFolder}/build/beebasm ~/.local/bin/beebasm && chmod +x ~/.local/bin/beebasm",
+      "command": "mkdir -p ~/.local/bin && install -m 755 '${workspaceFolder}/build/release/beebasm' ~/.local/bin/beebasm",
       "windows": {
         "command": "echo This task is only supported on Linux && exit 1"
       },
       "linux": {
-        "command": "mkdir -p ~/.local/bin && cp ${workspaceFolder}/build/beebasm ~/.local/bin/beebasm && chmod +x ~/.local/bin/beebasm"
+        "command": "mkdir -p ~/.local/bin && install -m 755 '${workspaceFolder}/build/release/beebasm' ~/.local/bin/beebasm"
       },
       "osx": {
         "command": "echo This task is only supported on Linux && exit 1"
       },
-      "dependsOn": "Build BeebAsm",
+      "dependsOn": "Build BeebAsm (Release)",
       "problemMatcher": [],
       "presentation": {
         "reveal": "silent",
