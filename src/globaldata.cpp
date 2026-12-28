@@ -68,7 +68,7 @@ void GlobalData::Destroy()
 */
 /*************************************************************************************************/
 GlobalData::GlobalData()
-	:	m_pBootFile( NULL ),
+	:	m_bHasBootFile( false ),
 		m_bVerboseSet( false ),
 		m_bVerbose( false ),
 		m_bUseDiscImage( false ),

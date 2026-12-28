@@ -1,0 +1,9 @@
+\ beebasm -opt 1
+
+\ OPT overrides the option set by BOOT, whatever the order
+OPT 2
+BOOT "code"
+
+ORG &2000
+EQUB &EA
+SAVE "code", &2000, &2001

@@ -105,6 +105,9 @@ DiscImage::DiscImage( const char* pOutput, const char* pInput )
 
 	if ( pInput != NULL )
 	{
+		// -boot only applies to a new disc image (a BOOT directive will set this again)
+		GlobalData::Instance().ClearBootFile();
+
 		m_inputFile.open( pInput, ios_base::in | ios_base::binary );
 
 		if ( !m_inputFile )
@@ -203,20 +206,54 @@ DiscImage::DiscImage( const char* pOutput, const char* pInput )
 			// write error
 			throw AsmException_FileError_WriteDiscDest( m_outputFilename );
 		}
-
-		// add in a boot file
-
-		if ( GlobalData::Instance().GetBootFile() != NULL )
-		{
-			ostringstream streamPlingBoot;
-			streamPlingBoot << "*BASIC\r*RUN " << GlobalData::Instance().GetBootFile() << "\r";
-			const std::string& strPlingBoot = streamPlingBoot.str();
-			AddFile( "!Boot", reinterpret_cast< const unsigned char* >( strPlingBoot.c_str() ), 0, 0xFFFFFF, strPlingBoot.length() );
-
-			m_aCatalog[ 0x106 ] = 0x33;		// force *OPT to 3 (EXEC)
-		}
 	}
 
+}
+
+
+
+/*************************************************************************************************/
+/**
+	DiscImage::AddBootFile()
+
+	Add a !Boot file if one was requested by -boot or BOOT. This is called between the passes, so
+	that BOOT directives have been seen but !Boot is still the first file added to the disc.
+*/
+/*************************************************************************************************/
+void DiscImage::AddBootFile()
+{
+	if ( GlobalData::Instance().HasBootFile() )
+	{
+		const std::string strPlingBoot = "*BASIC\r*RUN " + GlobalData::Instance().GetBootFile() + "\r";
+		AddFile( "!Boot", reinterpret_cast< const unsigned char* >( strPlingBoot.data() ), 0, 0xFFFFFF, strPlingBoot.length() );
+
+		SetOption( 3 );		// force *OPT to 3 (EXEC)
+	}
+}
+
+
+
+/*************************************************************************************************/
+/**
+	DiscImage::SetOption()
+*/
+/*************************************************************************************************/
+void DiscImage::SetOption( int option )
+{
+	// the other bits are the top bits of the disc size
+	m_aCatalog[ 0x106 ] = ( m_aCatalog[ 0x106 ] & 0xCF ) | ( ( option & 3 ) << 4 );
+}
+
+
+
+/*************************************************************************************************/
+/**
+	DiscImage::SetCycle()
+*/
+/*************************************************************************************************/
+void DiscImage::SetCycle( int cycle )
+{
+	m_aCatalog[ 0x104 ] = cycle & 0xFF;
 }
 
 

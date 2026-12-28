@@ -1,0 +1,9 @@
+\ beebasm -boot wrong -cycle 3
+
+\ Directives override the command line
+BOOT "code"
+CYCLE &17
+
+ORG &2000
+EQUB &EA
+SAVE "code", &2000, &2001

@@ -35,6 +35,9 @@ public:
 	~DiscImage();
 
 	void AddFile( const char* pName, const unsigned char* pAddr, int load, int exec, int len );
+	void AddBootFile();
+	void SetOption( int option );
+	void SetCycle( int cycle );
 	void SetTitle( const std::string& title );
 
 

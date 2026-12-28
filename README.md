@@ -432,6 +432,23 @@ Clears all guards between the `<start>` and `<end`> addresses specified.  This c
 Sets the title of the generated DFS disc image. The string can be up to 12 characters long and overrides a title specified with `-title`.
 
 
+`BOOT <DFS filename>`
+
+Creates a !Boot file on the generated DFS disc image, containing the command `*RUN <DFS filename>`, and sets the disc option to 3 (`*EXEC !Boot`).  For example, `BOOT "MyCode"`.  This overrides a filename specified with `-boot`.  Unlike `-boot`, it can also be used with a `-di` disc image, provided that image does not already contain a !Boot file.
+
+
+`OPT <value>`
+
+Sets the disc option of the generated DFS disc image (i.e. the `*OPT 4,n` value), from 0 to 3.  This overrides `-opt`, and also the option set by `BOOT` or `-boot`.
+
+
+`CYCLE <n>`
+
+Sets the cycle of the generated DFS disc image (i.e. the number shown next to the title in the disc catalogue), from 0 to 255.  DFS shows this number in hex, so use `CYCLE &17` to show 17.  This overrides `-cycle`.
+
+`TITLE`, `BOOT`, `OPT` and `CYCLE` have no effect if no disc image is being generated.  They cannot refer to symbols defined later in the source file.
+
+
 `SAVE ["filename",] start, end [, exec [, reload] ]`
 
 Saves out object code to either a DFS disc image (if one has been specified), or to the current directory as a standalone file.  The filename is optional only if a name is specified with `-o` on the command line.  A source file must have at least one SAVE statement in it, otherwise nothing will be output.  BeebAsm will warn if this is the case.
@@ -778,6 +795,8 @@ There is also a demo called `"relocdemo.asm"`, which shows how the 'reload addre
 ## 9. VERSION HISTORY
 ```
 (unreleased)      Added -list option to write a source listing (code beside source) for debuggers.
+                  Added TITLE, BOOT, OPT and CYCLE directives to set disc image options from the source file.
+                  (Potentially breaking) Macro names may not begin with TITLE, BOOT, OPT or CYCLE.
 24/12/2025  1.11  (Potentially breaking) When using the -w option mnemonics must be followed by a space or colon (thanks Homo-carbonis).
                   (Potentially breaking) When not using the -w option macro names may not begin with an assembler mnemonic.
                   Various CMake fixes (thanks Cameron Crawley).

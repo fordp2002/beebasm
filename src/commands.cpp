@@ -84,6 +84,9 @@ const LineParser::Token	LineParser::m_gaTokenTable[] =
 	{ N("PUTTEXT"),		&LineParser::HandlePutText,				0 },
 	{ N("PUTBASIC"),	&LineParser::HandlePutBasic,			0 },
 	{ N("TITLE"),		&LineParser::HandleTitle,				0 },
+	{ N("BOOT"),		&LineParser::HandleBoot,				0 },
+	{ N("OPT"),			&LineParser::HandleOpt,					0 },
+	{ N("CYCLE"),		&LineParser::HandleCycle,				0 },
 	{ N("MACRO"),		&LineParser::HandleMacro,				&SourceFile::StartMacro },
 	{ N("ENDMACRO"),	&LineParser::HandleEndMacro,			&SourceFile::EndMacro },
 	{ N("ERROR"),		&LineParser::HandleError,				0 },
@@ -1560,6 +1563,61 @@ void LineParser::HandleTitle()
 	if ( GlobalData::Instance().GetDiscImage() != NULL )
 	{
 		GlobalData::Instance().GetDiscImage()->SetTitle( title );
+	}
+}
+
+
+
+/*************************************************************************************************/
+/**
+	LineParser::HandleBoot()
+*/
+/*************************************************************************************************/
+void LineParser::HandleBoot()
+{
+	ArgListParser args(*this);
+	string bootFile = args.ParseString();
+	args.CheckComplete();
+
+	// The !Boot file itself is written between the passes by DiscImage::AddBootFile()
+	GlobalData::Instance().SetBootFile( bootFile );
+}
+
+
+
+/*************************************************************************************************/
+/**
+	LineParser::HandleOpt()
+*/
+/*************************************************************************************************/
+void LineParser::HandleOpt()
+{
+	ArgListParser args(*this);
+	int value = args.ParseInt().Range(0, 3);
+	args.CheckComplete();
+
+	if ( GlobalData::Instance().GetDiscImage() != NULL )
+	{
+		GlobalData::Instance().GetDiscImage()->SetOption( value );
+	}
+}
+
+
+
+/*************************************************************************************************/
+/**
+	LineParser::HandleCycle()
+*/
+/*************************************************************************************************/
+void LineParser::HandleCycle()
+{
+	ArgListParser args(*this);
+	int value = args.ParseInt().Range(0, 0xFF);
+	args.CheckComplete();
+
+	if ( GlobalData::Instance().GetDiscImage() != NULL )
+	{
+		GlobalData::Instance().GetDiscImage()->SetCycle( value );
 	}
 }
 

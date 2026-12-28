@@ -348,6 +348,12 @@ int main( int argc, char* argv[] )
 		for ( int pass = 0; pass < 2; pass++ )
 		{
 			GlobalData::Instance().SetPass( pass );
+
+			if ( pass == 1 && pDiscIm != NULL )
+			{
+				pDiscIm->AddBootFile();
+			}
+
 			ObjectCode::Instance().InitialisePass();
 			GlobalData::Instance().ResetForId();
 			beebasm_srand( static_cast< unsigned long >( randomSeed ) );

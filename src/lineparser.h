@@ -163,6 +163,9 @@ private:
 	void			HandlePutFileCommon( bool bText );
 	void			HandlePutBasic();
 	void			HandleTitle();
+	void			HandleBoot();
+	void			HandleOpt();
+	void			HandleCycle();
 	void			HandleMacro();
 	void			HandleEndMacro();
 	void			HandleError();

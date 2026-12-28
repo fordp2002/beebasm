@@ -40,7 +40,9 @@ public:
 	static inline GlobalData& Instance() { assert( m_gInstance != NULL ); return *m_gInstance; }
 
 	inline void SetPass( int i )				{ m_pass = i; }
-	inline void SetBootFile( const char* p )	{ m_pBootFile = p; }
+	inline void SetBootFile( const std::string& s )
+												{ m_bHasBootFile = true; m_bootFile = s; }
+	inline void ClearBootFile()					{ m_bHasBootFile = false; }
 	inline void SetVerbose( bool b )			{ m_bVerboseSet = true; m_bVerbose = b; }
 	inline void SetUseDiscImage( bool b )		{ m_bUseDiscImage = b; }
 	inline void SetDiscImage( DiscImage* d )	{ m_pDiscImage = d; }
@@ -62,7 +64,9 @@ public:
 	inline bool IsSecondPass() const			{ return ( m_pass == 1 ); }
 	inline bool IsVerboseSet() const			{ return m_bVerboseSet; }
 	inline bool IsVerbose() const				{ return m_bVerbose; }
-	inline const char* GetBootFile() const		{ return m_pBootFile; }
+	inline bool HasBootFile() const				{ return m_bHasBootFile; }
+	inline const std::string& GetBootFile() const
+												{ return m_bootFile; }
 	inline bool UsesDiscImage() const			{ return m_bUseDiscImage; }
 	inline DiscImage* GetDiscImage() const		{ return m_pDiscImage; }
 	inline int GetNextForId()					{ return m_forId++; }
@@ -85,7 +89,8 @@ private:
 	static GlobalData*			m_gInstance;
 
 	int							m_pass;
-	const char*					m_pBootFile;
+	bool						m_bHasBootFile;
+	std::string					m_bootFile;
 	bool						m_bVerboseSet;
 	bool						m_bVerbose;
 	bool						m_bUseDiscImage;
