@@ -99,7 +99,7 @@ private:
 	bool						m_bSaved;
 	const char*					m_pOutputFile;
 	int							m_numAnonSaves;
-	int							m_discOption;
+	int							m_discOption;			// -1 if not specified
 	int							m_discCycle;
 	std::string					m_discTitle;
 	time_t						m_assemblyTime;

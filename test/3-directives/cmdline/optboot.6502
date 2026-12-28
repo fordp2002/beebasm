@@ -1,0 +1,6 @@
+\ beebasm -opt 2 -boot code
+
+\ -opt overrides the option set by -boot
+ORG &2000
+EQUB &EA
+SAVE "code", &2000, &2001

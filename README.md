@@ -434,7 +434,7 @@ Sets the title of the generated DFS disc image. The string can be up to 12 chara
 
 `BOOT <DFS filename>`
 
-Creates a !Boot file on the generated DFS disc image, containing the command `*RUN <DFS filename>`, and sets the disc option to 3 (`*EXEC !Boot`).  For example, `BOOT "MyCode"`.  This overrides a filename specified with `-boot`.  Unlike `-boot`, it can also be used with a `-di` disc image, provided that image does not already contain a !Boot file.
+Creates a !Boot file on the generated DFS disc image, containing the command `*RUN <DFS filename>`, and sets the disc option to 3 (`*EXEC !Boot`), overriding `-opt`.  For example, `BOOT "MyCode"`.  This overrides a filename specified with `-boot`.  Unlike `-boot`, it can also be used with a `-di` disc image, provided that image does not already contain a !Boot file.
 
 
 `OPT <value>`
@@ -797,6 +797,7 @@ There is also a demo called `"relocdemo.asm"`, which shows how the 'reload addre
 (unreleased)      Added -list option to write a source listing (code beside source) for debuggers.
                   Added TITLE, BOOT, OPT and CYCLE directives to set disc image options from the source file.
                   (Potentially breaking) Macro names may not begin with TITLE, BOOT, OPT or CYCLE.
+                  Fixed -opt being ignored when used with -boot.
 24/12/2025  1.11  (Potentially breaking) When using the -w option mnemonics must be followed by a space or colon (thanks Homo-carbonis).
                   (Potentially breaking) When not using the -w option macro names may not begin with an assembler mnemonic.
                   Various CMake fixes (thanks Cameron Crawley).

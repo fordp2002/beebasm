@@ -194,9 +194,16 @@ DiscImage::DiscImage( const char* pOutput, const char* pInput )
 	{
 		// generate a blank catalog
 
+		// -opt takes priority over the *OPT 4,3 (EXEC) implied by -boot
+		int option = GlobalData::Instance().GetDiscOption();
+		if ( option == -1 )
+		{
+			option = GlobalData::Instance().HasBootFile() ? 3 : 0;
+		}
+
 		memset( m_aCatalog, 0, 0x200 );
 		m_aCatalog[ 0x104 ] = GlobalData::Instance().GetDiscCycle();
-		m_aCatalog[ 0x106 ] = 0x03 | ( ( GlobalData::Instance().GetDiscOption() & 3 ) << 4);
+		m_aCatalog[ 0x106 ] = 0x03 | ( option << 4 );
 		m_aCatalog[ 0x107 ] = 0x20;
 
 		SetTitle( GlobalData::Instance().GetDiscTitle() );
@@ -226,8 +233,6 @@ void DiscImage::AddBootFile()
 	{
 		const std::string strPlingBoot = "*BASIC\r*RUN " + GlobalData::Instance().GetBootFile() + "\r";
 		AddFile( "!Boot", reinterpret_cast< const unsigned char* >( strPlingBoot.data() ), 0, 0xFFFFFF, strPlingBoot.length() );
-
-		SetOption( 3 );		// force *OPT to 3 (EXEC)
 	}
 }
 

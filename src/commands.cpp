@@ -1581,6 +1581,13 @@ void LineParser::HandleBoot()
 
 	// The !Boot file itself is written between the passes by DiscImage::AddBootFile()
 	GlobalData::Instance().SetBootFile( bootFile );
+
+	// Set *OPT to 3 (EXEC) on the first pass only, so that an OPT directive anywhere in the source
+	// overrides it on the second pass
+	if ( GlobalData::Instance().IsFirstPass() && GlobalData::Instance().GetDiscImage() != NULL )
+	{
+		GlobalData::Instance().GetDiscImage()->SetOption( 3 );
+	}
 }
 
 

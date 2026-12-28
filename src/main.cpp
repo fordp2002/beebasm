@@ -248,7 +248,7 @@ int main( int argc, char* argv[] )
 
 			case WAITING_FOR_DISC_OPTION:
 
-				GlobalData::Instance().SetDiscOption( std::strtol( argv[i], NULL, 10 ) );
+				GlobalData::Instance().SetDiscOption( std::strtol( argv[i], NULL, 10 ) & 3 );
 				state = READY;
 				break;
 
