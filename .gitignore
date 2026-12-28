@@ -11,3 +11,5 @@ test/**/test.ssd
 test/**/testgold.txt
 test/**/test.lst
 test/**/test.inf
+test/**/test.BIN*
+test/**/test.GAME*

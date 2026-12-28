@@ -121,10 +121,13 @@ def run_test(beebasm, path, file_names, file_name):
     if gold_txt in file_names:
         gold_capture = 'testgold.txt'
 
-    # A test with a gold inf must save a file called 'test' using -inf.
+    # A test with a gold inf must save a file called 'test', or the name given by its -o switch, using -inf.
     check_inf = gold_inf in file_names
-    if check_inf and os.path.exists('test.inf'):
-        os.remove('test.inf')
+    if check_inf:
+        switches = read_beebasm_switches(file_name)
+        inf_name = (switches[switches.index('-o') + 1] if '-o' in switches else 'test') + '.inf'
+        if os.path.exists(inf_name):
+            os.remove(inf_name)
 
     result = execute_test(beebasm_args(beebasm, file_name, ssd_name, lst_name), gold_capture)
 
@@ -166,7 +169,7 @@ def run_test(beebasm, path, file_names, file_name):
 
     if not failure_test and check_inf:
         print('Comparing inf to', gold_inf, end = '')
-        if os.path.exists('test.inf') and compare_files(gold_inf, 'test.inf'):
+        if os.path.exists(inf_name) and compare_files(gold_inf, inf_name):
             print(' succeeded')
         else:
             print(' failed')

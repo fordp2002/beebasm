@@ -1188,6 +1188,35 @@ void LineParser::HandleAssert()
 
 /*************************************************************************************************/
 /**
+	IsHostExtension()
+
+	Is this an extension that host files have, rather than part of a Beeb pathname?
+
+	@param		extension		The text after the last dot of a filename
+*/
+/*************************************************************************************************/
+static bool IsHostExtension( const string& extension )
+{
+	static const char* const hostExtensions[] = { "bin", "rom", "prg", "obj", "o" };
+
+	string lower = extension;
+	transform( lower.begin(), lower.end(), lower.begin(), Ascii::ToLower );
+
+	for ( size_t i = 0; i < sizeof( hostExtensions ) / sizeof( hostExtensions[ 0 ] ); i++ )
+	{
+		if ( lower == hostExtensions[ i ] )
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+
+
+/*************************************************************************************************/
+/**
 	WriteInfFile()
 
 	Write a .inf file alongside a file saved to the host, to record its Beeb filename, load and
@@ -1201,8 +1230,9 @@ void LineParser::HandleAssert()
 /*************************************************************************************************/
 static void WriteInfFile( const string& saveFile, int load, int exec, int length )
 {
-	// Make the Beeb filename from the host filename: remove the path and extension, and add
-	// the $ directory if there isn't one already
+	// Make the Beeb filename from the host filename: remove the path and any host extension, and
+	// add the $ directory if there isn't a single character one already.  Any other dot separates
+	// ADFS directories, e.g. PROGS.GAME.
 
 	string beebName = saveFile.substr( saveFile.find_last_of( "/\\" ) + 1 );
 	string directory = "$.";
@@ -1215,7 +1245,7 @@ static void WriteInfFile( const string& saveFile, int load, int exec, int length
 
 	size_t extension = beebName.find_last_of( '.' );
 
-	if ( extension != string::npos && extension > 0 )
+	if ( extension != string::npos && extension > 0 && IsHostExtension( beebName.substr( extension + 1 ) ) )
 	{
 		beebName = beebName.substr( 0, extension );
 	}

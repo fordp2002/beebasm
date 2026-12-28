@@ -1,0 +1,5 @@
+\ beebasm -inf -o test.BIN
+
+ORG &2000
+EQUB 1, 2, 3
+SAVE &2000, P%

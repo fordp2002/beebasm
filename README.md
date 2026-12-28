@@ -127,7 +127,7 @@ When `SAVE` writes a file to the current directory rather than to a disc image, 
 $.code 001900 001903 000100
 ```
 
-The fields are the Beeb filename, load address, execution address and length, with the numbers in hex.  The load address is the `SAVE` command's reload address, if it has one.  The Beeb filename is the saved filename without its path or extension, in directory `$` unless the name gives another one (e.g. `"A.code"`).  It is not checked or shortened to fit the 7 character DFS limit.  This option has no effect with `-do`, because the disc catalogue already holds these details.  The `INF` directive does the same from the source file.
+The fields are the Beeb filename, load address, execution address and length, with the numbers in hex.  The load address is the `SAVE` command's reload address, if it has one.  The Beeb filename is the saved filename without its path, in directory `$` unless the name gives another single-character one (e.g. `"A.code"`).  An extension of `.bin`, `.rom`, `.prg`, `.obj` or `.o`, in either case, is removed.  Any other dot is kept, as it separates ADFS directories: `"PROGS.GAME"` gives `$.PROGS.GAME`.  It is not checked or shortened to fit the 7 character DFS limit.  This option has no effect with `-do`, because the disc catalogue already holds these details.  The `INF` directive does the same from the source file.
 
 `-do <filename>`
 
